@@ -5,6 +5,8 @@
   --soft: #585858;
   --line: #e2e2e2;
   --red: #e8412c;
+  --blue: #2f6fe4;
+  --yellow: #f5b700;
   --page-x: max(5vw, 16px);
   --max: 1120px;
 }

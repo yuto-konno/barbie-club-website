@@ -1,0 +1,375 @@
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 112px) var(--page-x);
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: start;
+  margin-top: 26px;
+}
+
+.box {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #f6f8fa, #e9edf1 70%);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+/* Zoom and view buttons float over the map */
+.zoom,
+.views {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+}
+
+.zoom {
+  right: 12px;
+  top: 12px;
+  flex-direction: column;
+}
+
+.views {
+  left: 12px;
+  bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.zoom button,
+.views button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 4px 14px -6px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px var(--line);
+}
+
+.zoom button {
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.views button {
+  font-size: 0.85rem;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+/* Pins (made by MapLibre, styled here) */
+.pin {
+  width: 24px;
+  height: 33px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.small {
+  width: 19px;
+  height: 26px;
+}
+
+.pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transition: scale 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.pin path {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.pin:hover svg,
+.pin:focus-visible svg {
+  scale: 1.2;
+}
+
+.pin.on svg {
+  scale: 1.4;
+}
+
+.pin span {
+  position: absolute;
+  left: calc(100% + 3px);
+  top: 1px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 3px var(--bg),
+    0 0 6px var(--bg);
+  pointer-events: none;
+}
+
+.small span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.left span {
+  left: auto;
+  right: calc(100% + 3px);
+}
+
+.below span {
+  top: auto;
+  bottom: -15px;
+}
+
+.far .small span {
+  display: none;
+}
+
+/* A ring pulses around the cultures presented at Cultural Night */
+.pin.pres::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  border: 2.5px solid var(--red);
+  animation: ring 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ring {
+  from {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Colour for each kind of place: pins, legend dots and labels */
+.pin.pres path,
+.dot.pres {
+  fill: var(--red);
+  background: var(--red);
+}
+
+.pin.ev path,
+.dot.ev {
+  fill: var(--blue);
+  background: var(--blue);
+}
+
+.pin.com path,
+.dot.com {
+  fill: var(--yellow);
+  background: var(--yellow);
+}
+
+.pin.com path {
+  stroke: #111;
+}
+
+.pin.home path,
+.dot.home {
+  fill: #111;
+  background: #111;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chipOn {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+/* Side panel with the chosen place */
+.panel {
+  position: sticky;
+  top: 24px;
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.panel p {
+  margin-top: 8px;
+  color: var(--soft);
+}
+
+.panel h3 {
+  margin-top: 6px;
+}
+
+.type {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.type.pres {
+  background: var(--red);
+  color: #fff;
+}
+
+.type.ev {
+  background: var(--blue);
+  color: #fff;
+}
+
+.type.com {
+  background: var(--yellow);
+  color: #111;
+}
+
+.type.home {
+  background: #111;
+  color: #fff;
+}
+
+.panel .hello {
+  margin-top: 0;
+  color: var(--red);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stats b {
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.stats span {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .box {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin.pres::before {
+    animation: none;
+  }
+}

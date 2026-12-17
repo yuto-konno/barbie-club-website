@@ -1,4 +1,5 @@
 import Flags from "../../components/Flags/Flags";
+import WorldMap from "../../components/WorldMap/WorldMap";
 import styles from "./Home.module.css";
 
 const JOIN_URL = "https://campus.hellorubric.com/?tab=memberships&s=15862";
@@ -23,6 +24,8 @@ function Home() {
       </section>
 
       <Flags />
+
+      <WorldMap />
 
       <section className={styles.reasons}>
         <h2>What we do</h2>
