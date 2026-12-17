@@ -1,3 +1,4 @@
+import Flags from "../../components/Flags/Flags";
 import styles from "./Home.module.css";
 
 const JOIN_URL = "https://campus.hellorubric.com/?tab=memberships&s=15862";
@@ -20,6 +21,8 @@ function Home() {
           Become a member
         </a>
       </section>
+
+      <Flags />
 
       <section className={styles.reasons}>
         <h2>What we do</h2>
