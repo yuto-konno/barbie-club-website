@@ -1,51 +1,134 @@
 .flags {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: clamp(48px, 8vw, 112px) var(--page-x);
-  border-top: 1px solid var(--line);
+  padding-bottom: clamp(48px, 8vw, 96px);
 }
 
-.flags h2 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  letter-spacing: -0.03em;
+/* Runs edge to edge across the page */
+.window {
+  position: relative;
+  overflow: hidden;
 }
 
-.flags ul {
+.track {
   list-style: none;
-  padding: 0;
-  margin: 32px 0 0;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  margin: 0;
+  padding: 0 50vw;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.8vw, 10px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  user-select: none;
+  outline: none;
+  cursor: none;
 }
 
-.flags img {
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--red);
+}
+
+.track li {
+  --card: clamp(240px, 29vw, 400px);
+  flex: none;
+  width: var(--card);
+  height: calc(var(--card) * 0.75 + 96px);
+}
+
+.track canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  height: 100%;
 }
 
-.flags b {
-  display: block;
-  margin-top: 10px;
-  font-size: 1.1rem;
+.dragging li {
+  pointer-events: none;
 }
 
-.flags span {
+/* Round "Drag" label that follows the mouse */
+.cursor {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.2s,
+    scale 0.2s;
+}
+
+.show {
+  opacity: 1;
+  scale: 1;
+}
+
+.window:has(.dragging) .cursor {
+  scale: 0.82;
+}
+
+/* Touch screens have no mouse: keep the normal cursor and hide the label */
+@media (hover: none) {
+  .cursor {
+    display: none;
+  }
+
+  .track {
+    cursor: auto;
+  }
+}
+
+.bar {
+  max-width: var(--max);
+  margin: 18px auto 0;
+  padding: 0 var(--page-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.caption {
+  max-width: 62ch;
+  min-height: 3.2em;
   color: var(--soft);
 }
 
-@media (max-width: 900px) {
-  .flags ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.caption b {
+  color: var(--ink);
 }
 
-@media (max-width: 520px) {
-  .flags ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrows button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.arrows button:hover {
+  background: var(--ink);
+  color: var(--bg);
 }
