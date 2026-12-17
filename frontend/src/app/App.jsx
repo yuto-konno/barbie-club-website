@@ -1,9 +1,16 @@
+import { Outlet } from "react-router-dom";
+import Header from "../components/Header/Header";
+import Footer from "../components/Footer/Footer";
+
 function App() {
   return (
-    <main>
-      <h1>Barbie at Flinders</h1>
-      <p>The Flinders University BBQ Club. New members are always welcome.</p>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+    </>
   );
 }
 

@@ -1,3 +1,14 @@
+:root {
+  --bg: #ffffff;
+  --paper: #f4f4f2;
+  --ink: #000000;
+  --soft: #585858;
+  --line: #e2e2e2;
+  --red: #e8412c;
+  --page-x: max(5vw, 16px);
+  --max: 1120px;
+}
+
 *,
 *::before,
 *::after {
@@ -6,12 +17,40 @@
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--ink);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
 }
 
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 64px 24px;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
 }

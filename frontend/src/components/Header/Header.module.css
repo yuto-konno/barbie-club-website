@@ -1,0 +1,13 @@
+.header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 12px var(--page-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+}
