@@ -1,0 +1,12 @@
+{
+  "name": "barbie-at-flinders",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n client,server \"npm run client\" \"npm run server\"",
+    "client": "cd frontend && npm run dev",
+    "server": "cd backend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}
